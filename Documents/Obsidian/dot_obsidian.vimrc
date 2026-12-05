@@ -4,6 +4,10 @@ set clipboard=unnamed
 " Handle custom mode cancel
 imap jk <Esc>
 
+" Have j and k navigate visual lines rather than logical ones
+nmap j gj
+nmap k gk
+
 " Make g_ work as expected
 vmap g_ $
 
@@ -14,8 +18,8 @@ nmap <C-w>| :split_vertical<CR>
 nmap <C-w>- :split_horizontal<CR>
 
 " Moving through recent edits like in vim
-exmap back obcommand app:go-back
-exmap forward obcommand app:go-forward
+exmap back obcommand app:go\-back
+exmap forward obcommand app:go\-forward
 nmap <C-o> :back<CR>
 nmap <C-i> :forward<CR>
 
@@ -30,7 +34,7 @@ exmap surround_square_brackets surround [ ]
 exmap surround_curly_brackets surround { }
 
 " NOTE: must use 'map' and not 'nmap'
-map [[ :surround_wiki
+map [[ :surround_wiki<CR>
 nunmap s
 vunmap s
 nunmap S
@@ -49,8 +53,8 @@ map s) :surround_brackets<CR>
 map S) :surround_brackets<CR>
 map s[ :surround_square_brackets<CR>
 map S[ :surround_square_brackets<CR>
-map s[ :surround_square_brackets<CR>
-map S[ :surround_square_brackets<CR>
+map s] :surround_square_brackets<CR>
+map S] :surround_square_brackets<CR>
 map s{ :surround_curly_brackets<CR>
 map S{ :surround_curly_brackets<CR>
 map s} :surround_curly_brackets<CR>
