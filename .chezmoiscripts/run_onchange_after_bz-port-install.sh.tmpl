@@ -1,0 +1,9 @@
+{{- if eq .chezmoi.hostname "television" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Homebrew dropped Intel macOS, so this machine uses MacPorts.
+# ports.txt hash: {{ include "dot_ports.txt" | sha256sum }}
+sudo /opt/local/bin/port selfupdate
+sudo /opt/local/bin/port -N -p -F "$HOME/.ports.txt"
+{{- end }}

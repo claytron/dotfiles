@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-zsh="$({{ if eq .chezmoi.arch "arm64" }}/opt/homebrew/bin/brew{{ else }}/usr/local/bin/brew{{ end }} --prefix)/bin/zsh"
+zsh={{ if eq .chezmoi.hostname "television" }}/opt/local/bin/zsh{{ else }}"$({{ if eq .chezmoi.arch "arm64" }}/opt/homebrew/bin/brew{{ else }}/usr/local/bin/brew{{ end }} --prefix)/bin/zsh"{{ end }}
 [ -x "$zsh" ] || { echo "$zsh not installed" >&2; exit 1; }
 
 grep -qxF "$zsh" /etc/shells || echo "$zsh" | sudo tee -a /etc/shells >/dev/null

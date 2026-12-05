@@ -1,3 +1,4 @@
+{{- if ne .chezmoi.hostname "television" -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -31,4 +32,5 @@ fi
 {{- end }}
 {{ if eq .chezmoi.os "linux" }}
 "$brew" bundle --global || true
+{{- end }}
 {{- end }}

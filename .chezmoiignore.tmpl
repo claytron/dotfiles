@@ -38,6 +38,9 @@ Document/Obsidian/
 
 {{ if ne .chezmoi.hostname "television" }}
 .config/atuin/server.toml
+.ports.txt
+{{ else }}
+.Brewfile
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
