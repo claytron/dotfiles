@@ -20,3 +20,9 @@
     url = "https://github.com/electro-smith/oopsy.git"
     refreshPeriod = '168h'
 {{ end -}}
+{{- range list "latte" "mocha" }}
+[".warp/themes/catppuccin_{{ . }}.yml"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/catppuccin/warp/main/themes/catppuccin_{{ . }}.yml"
+    refreshPeriod = '168h'
+{{- end }}

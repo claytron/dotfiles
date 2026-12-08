@@ -1,0 +1,78 @@
+[terminal]
+
+[terminal.input]
+input_box_type_setting = "classic"
+honor_ps1 = true
+
+[agents]
+cloud_conversation_storage_enabled = true
+
+[agents.warp_agent]
+
+[agents.warp_agent.input]
+nld_in_terminal_enabled = false
+
+[agents.execution_profiles]
+
+[agents.execution_profiles.default]
+apply_code_diffs = "agent_decides"
+ask_user_question = "always_ask"
+autosync_plans_to_warp_drive = true
+command_allowlist = []
+command_denylist = [
+  'bash(\s.*)?',
+  'fish(\s.*)?',
+  'pwsh(\s.*)?',
+  'sh(\s.*)?',
+  'zsh(\s.*)?',
+  'curl(\s.*)?',
+  'eval(\s.*)?',
+  'exec(\s.*)?',
+  'source(\s.*)?',
+  'wget(\s.*)?',
+  'dig(\s.*)?',
+  'nslookup(\s.*)?',
+  'host(\s.*)?',
+  'ssh(\s.*)?',
+  'scp(\s.*)?',
+  'rsync(\s.*)?',
+  'telnet(\s.*)?',
+  'rm(\s.*)?',
+]
+computer_use = "never"
+directory_allowlist = []
+execute_commands = "always_ask"
+mcp_allowlist = []
+mcp_denylist = []
+mcp_permissions = "agent_decides"
+name = "Default"
+read_files = "agent_decides"
+run_agents = "always_ask"
+web_search_enabled = true
+write_to_pty = "always_ask"
+
+[account]
+is_settings_sync_enabled = true
+
+[privacy]
+telemetry_enabled = true
+crash_reporting_enabled = true
+
+[appearance]
+
+[appearance.text]
+notebook_font_size = 14.0
+font_size = 13.0
+font_name = "VictorMono Nerd Font Mono"
+ai_font_name = "VictorMono Nerd Font Propo"
+match_ai_font = false
+
+[appearance.themes]
+system_theme = true
+selected_system_themes = {
+  dark = { custom = { name = "Catppuccin Mocha", path = "catppuccin_mocha.yml" } },
+  light = { custom = { name = "Catppuccin Latte", path = "catppuccin_latte.yml" } },
+}
+
+[appearance.icon]
+app_icon = "glitch"
