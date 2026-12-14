@@ -31,9 +31,14 @@ makeMeLaugh() {
         output=$(fortune)
     fi
 
-    # Spice it up if we can
+    # custom fortune dbs can come back empty (e.g. .dat indices left stale
+    # by a fortune reinstall); fall back so cowthink never gets an empty message
+    [ -z "$output" ] && output=$(fortune)
+
+    # Spice it up if we can. Feed the message on stdin: cowthink with an empty
+    # positional arg reads stdin and blocks, which would hang a login shell.
     if checkPath cowthink; then
-        output=$(cowthink -d -W "$width" "$output")
+        output=$(printf '%s' "$output" | cowthink -d -W "$width")
     fi
 
     echo -e "\n$output\n"

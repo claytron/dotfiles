@@ -8,7 +8,9 @@ marketplaces=(
   Digital-Process-Tools/claude-marketplace
   ayghri/i-have-adhd
   DietrichGebert/ponytail
+{{- if not (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64")) }}
   MemPalace/mempalace
+{{- end }}
 {{- if .work }}
 {{- else }}
   homeassistant-ai/skills
@@ -22,7 +24,9 @@ plugins=(
   superpowers@claude-plugins-official
   i-have-adhd@i-have-adhd
   ponytail@ponytail
+{{- if not (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64")) }}
   mempalace@mempalace
+{{- end }}
 {{- if .work }}
 {{- else }}
   home-assistant-skills@home-assistant-skills

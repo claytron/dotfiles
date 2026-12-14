@@ -44,6 +44,7 @@ install dos2unix
 install sipcalc
 install doggo
 install py313-awscli2
+select --set awscli py313-awscli2
 install actionlint
 install aws-vault
 install rename
