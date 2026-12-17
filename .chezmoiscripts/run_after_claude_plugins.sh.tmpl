@@ -12,6 +12,7 @@ marketplaces=(
   MemPalace/mempalace
 {{- end }}
 {{- if .work }}
+  warpdotdev/claude-code-warp
 {{- else }}
   homeassistant-ai/skills
   claytron/hapax-skills
@@ -28,6 +29,7 @@ plugins=(
   mempalace@mempalace
 {{- end }}
 {{- if .work }}
+  warp@claude-code-warp
 {{- else }}
   home-assistant-skills@home-assistant-skills
   hapax-skills@hapax-skills
