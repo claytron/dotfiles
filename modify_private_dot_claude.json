@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# chezmoi modify_ script — pins entries in ~/.claude.json, Claude Code's state
+# file, and passes everything else through untouched.
+#
+# Managed entries:
+#   - preferredNotifChannel = "notifications_disabled"  (agenmux handles notifications)
+
+set -euo pipefail
+
+input=$(cat)
+[ -z "$input" ] && input='{}'
+
+printf '%s' "$input" | jq '.preferredNotifChannel = "notifications_disabled"'
